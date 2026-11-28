@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohannad Aldajh · DevSecOps Engineer</title>
+<meta name="description" content="Mohannad Aldajh, DevSecOps Engineer in Amman, Jordan. Kubernetes, cloud, application security and observability.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0f12;--surface:#14171b;--surface2:#191d22;--tile:#1c2026;
+  --line:#23272e;--line2:#363c45;
+  --ink:#ebedf0;--ink2:#b4b9c1;--mute:#7f8691;
+  --accent:#9fb6e8;--ok:#4fb37a;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:#2c3a57;color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(13,15,18,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s var(--ease)}
+header.scrolled{border-color:var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;text-decoration:none}
+.mono-badge{width:38px;height:38px;border-radius:6px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 14px var(--mono);letter-spacing:.02em}
+.mail{font-size:15px;color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px;overflow-wrap:anywhere;transition:color .25s,border-color .25s}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ---------- type ---------- */
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+h1{font:600 clamp(40px,5.4vw,66px)/1.06 var(--serif);letter-spacing:-.02em;margin:0;max-width:17ch;text-wrap:balance}
+h2{font:600 clamp(26px,3vw,34px)/1.15 var(--serif);letter-spacing:-.01em;margin:0}
+
+/* ---------- hero ---------- */
+.hero-wrap{padding-top:clamp(40px,7vw,88px)}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 12px;margin-bottom:28px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(79,179,122,.45);animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(79,179,122,0)}100%{box-shadow:0 0 0 0 rgba(79,179,122,0)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:40px 56px;align-items:end}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:50ch;margin:24px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:48px;display:inline-flex;align-items:center;gap:10px;padding:0 22px;border-radius:5px;font:500 16px var(--sans);text-decoration:none;border:1px solid var(--line2);cursor:pointer;background:var(--surface);color:var(--ink);transition:background-color .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.btn:hover{border-color:var(--ink2);background:var(--surface2)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:#fff;border-color:#fff}
+.btn .ar{transition:transform .35s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+.btn:focus-visible,.tab:focus-visible,.mail:focus-visible,.logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.stat{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat:nth-child(2n){border-right:0}
+.stat:nth-child(n+3){border-bottom:0}
+.stat b{display:block;font:600 clamp(24px,2.3vw,30px)/1.15 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:6px}
+
+.at{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 28px}
+.chip{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink2)}
+
+/* ---------- logo tiles ---------- */
+.ico{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;flex:none;overflow:hidden;background:var(--tile);border:1px solid var(--line);color:var(--ink2);font:500 11px var(--mono);letter-spacing:.02em;transition:background-color .3s var(--ease)}
+.ico.has{background:#fff;border-color:#fff}
+.ico img{width:74%;height:74%;object-fit:contain;display:block;animation:fade .5s var(--ease) both}
+.ico img.light{width:86%;height:86%}
+img.light{filter:brightness(0)} /* white logo on transparent -> shown in black */
+@keyframes fade{from{opacity:0}}
+
+/* ---------- sections ---------- */
+section.block{margin-top:clamp(64px,9vw,112px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.head p{margin:0;color:var(--mute);max-width:46ch}
+
+.stackgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px}
+.tech{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:9px 14px 9px 9px;font-size:15px;font-weight:500;transition:border-color .25s var(--ease),transform .35s var(--ease)}
+.tech .ico{width:38px;height:38px;border:0}
+.tech:hover{border-color:var(--line2);background:var(--surface2);transform:translateY(-2px)}
+
+/* ---------- tabs ---------- */
+.tabs{position:relative;display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;scroll-margin-top:90px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:50px;padding:0 18px;border:0;background:none;color:var(--mute);font:500 16px var(--sans);cursor:pointer;transition:color .25s var(--ease)}
+.tab:hover,.tab[aria-selected=true]{color:var(--ink)}
+.ind{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--ink);pointer-events:none}
+.ind.ready{transition:transform .45s var(--ease),width .45s var(--ease)}
+.panelset{margin-top:32px}
+.pane[hidden]{display:none}
+.pane.enter .card{animation:rise .55s var(--ease) backwards;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- cards ---------- */
+.card{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:clamp(22px,3vw,40px);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.card.sm{padding:26px}
+.card.lift:hover{border-color:var(--line2);background:var(--surface2);box-shadow:0 14px 32px -18px rgba(0,0,0,.8)}
+.lbl{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 14px;display:block}
+.about{font-size:clamp(17px,1.5vw,19px);line-height:1.75;color:var(--ink2);margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.side{display:grid;gap:20px}
+.edu{display:flex;gap:18px;align-items:center}
+.edu .ico{width:64px;height:64px}
+.edu b{display:block;font-size:18px;line-height:1.3}
+.edu span{color:var(--mute);font-size:14px;line-height:1.45;display:block;margin-top:4px}
+.lang{display:flex;justify-content:space-between;gap:12px;font-size:16px;padding:10px 0;border-top:1px solid var(--line)}
+.lang:first-of-type{border-top:0;padding-top:0}
+.lang span{color:var(--mute)}
+
+.list{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+.row .ico{width:52px;height:52px}
+.row h3{margin:0;font:600 22px/1.25 var(--serif)}
+.row .role{color:var(--accent);font-weight:500;font-size:15px;margin:4px 0 10px}
+.row ul,.proj ul{margin:0;padding-left:18px;color:var(--ink2)}
+.row li{margin:5px 0}
+
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj{display:flex;flex-direction:column}
+.proj .k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.proj h3{margin:0 0 8px;font:600 22px/1.25 var(--serif)}
+.proj p{margin:0 0 12px;color:var(--ink2)}
+.proj ul{margin:0 0 18px;color:var(--mute);font-size:15px}
+.proj .tags{margin-top:auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{display:inline-flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:3px 9px;color:var(--ink2);white-space:nowrap}
+.tags img{width:16px;height:16px;object-fit:contain;background:#fff;border-radius:3px;padding:1px;animation:fade .5s var(--ease) both}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skills h3{margin:0 0 14px;font:600 19px/1.3 var(--serif)}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cert{display:flex;gap:16px;align-items:center}
+.cert b{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.cert span{color:var(--mute);font-size:14px}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.contact a{text-decoration:none}
+.contact b{display:block;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);margin-top:96px;padding:26px 0 44px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- reveal on scroll ---------- */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){.hero,.grid{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.projects,.certs,.contact{grid-template-columns:minmax(0,1fr)}.tab{padding:0 14px;font-size:15px}}
+@media(max-width:520px){.stat{padding:16px}.stat span{font-size:13px}.skills{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stackgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tech{font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#about"><span class="mono-badge">MA</span>Mohannad Aldajh</a>
+    <a class="mail" href="mailto:mohannad34aldajh@gmail.com">mohannad34aldajh@gmail.com</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-wrap">
+    <div class="status rv"><i aria-hidden="true"></i>Open to DevSecOps and cloud security roles</div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow rv" style="--d:.05s">DevSecOps Engineer · Amman, Jordan</p>
+        <h1 class="rv" style="--d:.12s">Building secure, reliable platforms for modern delivery teams.</h1>
+        <p class="sub rv" style="--d:.2s">Cybersecurity, Kubernetes and cloud, and observability engineering, with nearly three years of experience at Satius, the National Cyber Security Center and Orange Jordan.</p>
+        <div class="btns rv" style="--d:.28s">
+          <button class="btn p" data-go="projects">Selected work <span class="ar" aria-hidden="true">→</span></button>
+          <button class="btn" data-go="contact">Contact</button>
+        </div>
+      </div>
+      <div class="stats rv" style="--d:.3s">
+        <div class="stat"><b data-count>~3 yrs</b><span>Hands-on DevSecOps &amp; security</span></div>
+        <div class="stat"><b data-count>10,000+</b><span>Public IPs scanned, 3× daily</span></div>
+        <div class="stat"><b data-count>6</b><span>Key projects shipped</span></div>
+        <div class="stat"><b data-count>5</b><span>Certifications &amp; accreditations</span></div>
+      </div>
+    </div>
+    <div class="at rv" style="--d:.38s">
+      <p class="eyebrow">Experience at</p>
+      <div class="chips">
+        <div class="chip"><span class="ico" data-name="Satius">S</span>Satius</div>
+        <div class="chip"><span class="ico" data-name="National Cyber Security Center">NCSC</span>National Cyber Security Center</div>
+        <div class="chip"><span class="ico" data-name="Orange Jordan">O</span>Orange Jordan</div>      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="stack-h">
+    <div class="head rv">
+      <div><p class="eyebrow">Toolbox</p><h2 id="stack-h">Core technology stack</h2></div>
+      <p>The platforms and tools I use day to day across delivery, security and observability.</p>
+    </div>
+    <div class="stackgrid" id="stack"></div>
+  </section>
+
+  <section class="block" aria-label="Portfolio">
+    <div class="tabs rv" role="tablist" aria-label="Portfolio sections" id="tabs"></div>
+    <div class="panelset">
+      <section class="pane" id="p-about" role="tabpanel">
+        <div class="grid">
+          <div class="card">
+            <p class="lbl">About</p>
+            <p class="about">DevSecOps Engineer and Cybersecurity Specialist with nearly 3 years of hands-on experience securing, automating and operating systems across Linux, Kubernetes and cloud environments. I built production GitOps delivery on Google Kubernetes Engine, end-to-end Elastic Observability with OpenTelemetry, a Detection-as-Code pipeline for Kibana and a Kubernetes-hosted OpenText Fortify platform. I integrate security into every stage of the development lifecycle while keeping delivery fast and compliant.</p>
+          </div>
+          <div class="side">
+            <div class="card sm edu">
+              <span class="ico" data-name="Princess Sumaya University for Technology">PSUT</span>
+              <div><b>B.Sc. Computer Science</b><span>Princess Sumaya University for Technology · 2019 – 2024</span></div>
+            </div>
+            <div class="card sm">
+              <p class="lbl">Languages</p>
+              <div class="lang">Arabic<span>Native</span></div>
+              <div class="lang">English<span>Professional working</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-experience" role="tabpanel" hidden>
+        <div class="list" id="exp"></div>
+      </section>
+
+      <section class="pane" id="p-projects" role="tabpanel" hidden>
+        <div class="projects" id="proj"></div>
+      </section>
+
+      <section class="pane" id="p-skills" role="tabpanel" hidden>
+        <div class="skills" id="skl"></div>
+      </section>
+
+      <section class="pane" id="p-certifications" role="tabpanel" hidden>
+        <div class="certs" id="crt"></div>
+      </section>
+
+      <section class="pane" id="p-contact" role="tabpanel" hidden>
+        <div class="card">
+          <p class="lbl">Contact</p>
+          <p class="about">Open to DevSecOps, cloud security and observability roles. The fastest way to reach me is email.</p>
+          <div class="contact">
+            <a class="card sm lift" href="mailto:mohannad34aldajh@gmail.com"><span class="lbl">Email</span><b>mohannad34aldajh@gmail.com</b></a>
+            <div class="card sm"><span class="lbl">Location</span><b>Amman, Jordan</b></div>          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© Mohannad Aldajh</span><span>Amman, Jordan</span></div></footer>
+
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE="cubic-bezier(.2,.7,.2,1)";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+/* ================= DATA ================= */
+const tabs=["About","Experience","Projects","Skills","Certifications","Contact"];
+// [fallback text, name]  -> the logo is found automatically from the name
+const tech=[["K8s","Kubernetes"],["HELM","Helm"],["DKR","Docker"],["JNK","Jenkins"],["GHA","GitHub Actions"],["ARGO","ArgoCD"],["GKE","GKE"],["VLT","Vault"],["ES","Elastic"],["KBN","Kibana"],["OTel","OpenTelemetry"],["PROM","Prometheus"],["GRF","Grafana"],["JGR","Jaeger"],["FTF","Fortify"],["TUX","Linux"],["PY","Python"],["PG","PostgreSQL"],["FLT","Flutter"]];
+const exp=[
+ {c:"Satius",i:"S",r:"DevSecOps Engineer",b:["Run and extend an OpenText Fortify platform (SSC, ScanCentral SAST and DAST, LIM), now moving to a highly available Kubernetes cluster","Build Detection-as-Code: Jenkins pipelines that ship Elastic detection rules to Kibana","Design Elastic Observability with Fleet, APM Server and OpenTelemetry, and deliver Elastic training to clients"]},
+ {c:"National Cyber Security Center",i:"NCSC",r:"Cybersecurity",b:["Security work at Jordan's national cybersecurity center"]},
+ {c:"Orange Jordan",i:"O",r:"Security and infrastructure",b:["Security and infrastructure work at a national telecom operator"]}];
+const proj=[
+ {t:"GitOps delivery on GKE",k:"Kubernetes & cloud",p:"Production-style delivery where secrets never touch Git.",b:["GitHub Actions → Artifact Registry → ArgoCD with Kustomize","HashiCorp Vault with Kubernetes auth feeding External Secrets Operator","Hardening: NetworkPolicies, private workers, image digests"],g:["GKE","ArgoCD","Vault","ESO","GitHub Actions"]},
+ {t:"Fortify AppSec platform on Kubernetes",k:"Application security",p:"Full OpenText Fortify stack on a 3-node HA cluster, with scans in CI.",b:["SSC, ScanCentral SAST and DAST, LIM deployed with Helm","Jenkins: local translation with remote ScanCentral scans","SQL Server running in-cluster"],g:["Fortify","Kubernetes","Helm","Jenkins","SQL Server"]},
+ {t:"Detection-as-Code for Kibana",k:"Detection engineering",p:"Detection rules versioned in Git and deployed like code.",b:["Jenkins deploys TOML rules through the Kibana Detection Engine API","Automated rule inventory generated from every rules repo","Coverage for Kerberos and AD attacks such as Kerberoasting and Golden Ticket"],g:["Elastic","Kibana","Jenkins","Python"]},
+ {t:"Elastic Observability with OpenTelemetry",k:"Observability",p:"End-to-end tracing, metrics and logs across services.",b:["Fleet Server, APM Server, OTel Collector, Jaeger, Prometheus, Grafana","OpenTelemetry for .NET services with TLS for OTLP","3-day Elastic Observability 9.x course with Docker and Kubernetes labs"],g:["Elastic APM","OpenTelemetry","Jaeger","Prometheus","Grafana"]},
+ {t:"Bank observability demo",k:"Observability",p:"A simulated bank to show tracing catching real failures.",b:["Microservices: gateway, auth, accounts, transactions, fraud check, ledger","ATM simulator plus web and mobile banking","Injected faults: dispense failures, latency spikes, offline ATMs"],g:["OpenTelemetry","Elastic","Microservices"]},
+ {t:"External attack surface scanning",k:"Security operations",p:"Continuous scanning of internet-facing assets.",b:["10,000+ public IPs scanned three times a day"],g:["Scanning","Automation"]}];
+const skl=[
+ ["Security","Application security (SAST, DAST), penetration testing, Active Directory and Kerberos, detection engineering, Fortify"],
+ ["Kubernetes & cloud","Kubernetes, Helm, GKE, ArgoCD, Kustomize, Docker"],
+ ["CI/CD","Jenkins, GitHub Actions, artifact registries, scan gates"],
+ ["Secrets & identity","HashiCorp Vault, External Secrets Operator, Netwrix"],
+ ["Observability","Elastic Stack, Kibana, OpenTelemetry, Prometheus, Grafana, Jaeger"],
+ ["Systems & code","Linux, Windows Server, SQL Server, PostgreSQL, Python, Flutter"]
+];
+// [title, issuer, fallback text, logo name]
+const crt=[["Netwrix ADS Presales Engineer","Netwrix","NX","Netwrix"],["Netwrix ADS Sales Professional","Netwrix","NX","Netwrix"],["Threat Prevention Professional Services Engineer","Netwrix","NX","Netwrix"],["MOVEit partner accreditation","Progress","MV","MOVEit"],["ShareFile partner accreditation","Progress","SF","ShareFile"]];
+
+/* ================= LOGOS =================
+   A name becomes a file name: lowercase, letters and digits only.
+   "GitHub Actions" -> logos/githubactions.png   (github-actions.png and
+   githubactions-logo.png also work). Types: svg png webp jpg jpeg.
+   Names that share a logo or use a short file name go in ALIAS.          */
+const ALIAS={"National Cyber Security Center":"ncsc","Orange Jordan":"orange","Princess Sumaya University for Technology":"psut","HashiCorp Vault":"vault","Elastic Stack":"elastic","Elastic APM":"elastic","APM":"elastic","External Secrets Operator":"eso","Google Kubernetes Engine":"gke","WhatsApp API":"whatsapp","Windows Server":"windows","SQL Server":"sqlserver"};
+// White logos on a transparent background are shown in black on the white tile.
+const LIGHT=new Set(["satius"]);
+const EXT=["svg","png","webp","jpg","jpeg"];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"");
+const kebab=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const keyOf=n=>ALIAS[n]||slug(n);
+const cache={},lightCache={};
+const probe=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(src);i.onerror=no;i.src=src});
+const findLogo=name=>{
+  const key=keyOf(name);
+  return cache[key]??=(async()=>{
+    const bases=[...new Set([key,kebab(name)])].flatMap(b=>[b,b+"-logo",b+"_logo"]);
+    const res=await Promise.allSettled(bases.flatMap(b=>EXT.map(e=>probe(`logos/${encodeURIComponent(b)}.${e}`))));
+    const hit=res.find(r=>r.status==="fulfilled");
+    return hit?hit.value:null;
+  })();
+};
+const isLight=(key,src)=>lightCache[key]??=new Promise(done=>{
+  if(LIGHT.has(key))return done(true);
+  const i=new Image();i.onerror=()=>done(false);
+  i.onload=()=>{try{
+    const c=document.createElement("canvas");c.width=c.height=32;const x=c.getContext("2d");x.drawImage(i,0,0,32,32);
+    const d=x.getImageData(0,0,32,32).data;let sum=0,n=0;
+    for(let p=0;p<d.length;p+=4)if(d[p+3]>40){sum+=.2126*d[p]+.7152*d[p+1]+.0722*d[p+2];n++}
+    done(n>0&&sum/n>215&&n<32*32*.9);
+  }catch(e){done(false)}};
+  i.src=src;
+});
+const paint=async el=>{
+  const name=el.dataset.name,src=await findLogo(name);
+  if(!src||el.dataset.done)return;
+  el.dataset.done=1;
+  const light=await isLight(keyOf(name),src);
+  const img=new Image();img.alt="";img.decoding="async";img.src=src;
+  if(light)img.classList.add("light");
+  if(el.classList.contains("ico")){el.textContent="";el.classList.add("has")}
+  el.prepend(img);
+};
+
+/* ================= RENDER ================= */
+const tag=x=>`<span data-name="${esc(x)}">${esc(x)}</span>`;
+const ico=(name,txt)=>`<span class="ico" data-name="${esc(name)}">${esc(txt)}</span>`;
+document.getElementById("stack").innerHTML=tech.map((t,i)=>`<div class="tech rv" style="--d:${(i%6)*.04}s">${ico(t[1],t[0])}${esc(t[1])}</div>`).join("");
+document.getElementById("exp").innerHTML=exp.map(e=>`<article class="card sm row lift">${ico(e.c,e.i)}<div><h3>${esc(e.c)}</h3><p class="role">${esc(e.r)}</p><ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
+document.getElementById("proj").innerHTML=proj.map(p=>`<article class="card sm proj lift"><div class="k">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${p.g.map(tag).join("")}</div></article>`).join("");
+document.getElementById("skl").innerHTML=skl.map(s=>`<div class="card sm lift"><h3>${esc(s[0])}</h3><div class="tags">${s[1].split(", ").map(tag).join("")}</div></div>`).join("");
+document.getElementById("crt").innerHTML=crt.map(c=>`<div class="card sm cert lift">${ico(c[3],c[2])}<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div></div>`).join("");
+
+// logos load as they come into view
+const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){lazy.unobserve(e.target);paint(e.target)}},{rootMargin:"300px"});
+document.querySelectorAll("[data-name]").forEach(el=>lazy.observe(el));
+
+/* ================= COUNT-UP ================= */
+const countUp=el=>{
+  const m=el.textContent.match(/^(\D*)([\d,]+)(.*)$/);if(!m||reduce)return;
+  const n=+m[2].replace(/,/g,""),t0=performance.now(),dur=1200;
+  const f=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=m[1]+Math.round(n*e).toLocaleString("en-US")+m[3];if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+};
+
+/* ================= REVEAL ON SCROLL ================= */
+const rv=new IntersectionObserver(es=>{
+  for(const e of es){
+    if(!e.isIntersecting)continue;
+    const el=e.target;rv.unobserve(el);el.classList.add("in");
+    const d=parseFloat(el.style.getPropertyValue("--d"))||0;
+    el.querySelectorAll("[data-count]").forEach(b=>setTimeout(()=>countUp(b),d*1000+150));
+    setTimeout(()=>{el.classList.remove("rv","in");el.style.removeProperty("--d")},d*1000+800);
+  }
+},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+document.querySelectorAll(".rv").forEach(el=>rv.observe(el));
+
+/* ================= TABS ================= */
+const tl=document.getElementById("tabs"),ps=document.querySelector(".panelset"),panes=[...document.querySelectorAll(".pane")];
+tl.innerHTML=tabs.map(t=>{const id=t.toLowerCase();return `<button class="tab" role="tab" id="t-${id}" aria-controls="p-${id}" data-id="${id}">${t}</button>`}).join("")+`<span class="ind" aria-hidden="true"></span>`;
+const ind=tl.querySelector(".ind");
+panes.forEach(p=>p.querySelectorAll(".card").forEach((c,i)=>c.style.setProperty("--i",i)));
+const moveInd=()=>{const b=tl.querySelector('[aria-selected="true"]');if(!b)return;ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`};
+let cur=null,hAnim=null;
+const show=(id,scroll,instant)=>{
+  if(!tabs.some(t=>t.toLowerCase()===id))id="about";
+  for(const b of tl.querySelectorAll(".tab")){const on=b.dataset.id===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&b.scrollIntoView&&tl.scrollWidth>tl.clientWidth)tl.scrollTo({left:b.offsetLeft-24,behavior:reduce?"auto":"smooth"})}
+  moveInd();
+  if(scroll)tl.scrollIntoView({block:"start",behavior:reduce?"auto":"smooth"});
+  const next=document.getElementById("p-"+id);
+  if(next===cur)return;
+  const h0=ps.offsetHeight;
+  if(hAnim)hAnim.cancel();
+  for(const p of panes){p.hidden=p!==next;p.classList.remove("enter")}
+  cur=next;
+  if(instant||reduce)return;
+  void next.offsetWidth;next.classList.add("enter");
+  const h1=ps.offsetHeight;
+  if(h0!==h1&&ps.animate){
+    ps.style.overflow="clip";
+    hAnim=ps.animate([{height:h0+"px"},{height:h1+"px"}],{duration:450,easing:EASE});
+    hAnim.onfinish=hAnim.oncancel=()=>{ps.style.overflow="";hAnim=null};
+  }
+};
+tl.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){history.replaceState(null,"","#"+b.dataset.id);show(b.dataset.id)}});
+tl.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const bs=[...tl.querySelectorAll(".tab")];let i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");i=(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length;bs[i].focus();bs[i].click()});
+for(const b of document.querySelectorAll("[data-go]"))b.addEventListener("click",()=>{history.replaceState(null,"","#"+b.dataset.go);show(b.dataset.go,true)});
+addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false,true);
+requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready")));
+addEventListener("resize",moveInd);
+document.fonts&&document.fonts.ready.then(moveInd);
+
+/* ================= HEADER ================= */
+const hd=document.querySelector("header");let ticking=false;
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;hd.classList.toggle("scrolled",scrollY>8)})}},{passive:true});
+}
+</script>
+</body>
+</html>
